@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro Profesor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f3f6fa;
+    }
+    .container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>COLEGIO 25 DE MAYO</h1>
+  <h2>Registro de Profesor</h2>
+  <img src="a.jpeg" width="200" height="200">
+  <p>Registro para docentes de turno de la semana para anotar a los estudiantes atrasados entre otras faltas</p>
+  <input type="text" id="nombreProfesor" placeholder="Ingresa tu nombre" required>
+  <button onclick="entrar()">Entrar</button>
+</div>
+
+<script>
+function entrar() {
+  const nombre = document.getElementById('nombreProfesor').value.trim();
+  if(nombre === "") {
+    alert("Por favor ingresa tu nombre");
+    return;
+  }
+  // Guardar nombre en localStorage para usar en lista.html
+  localStorage.setItem("nombreProfesor", nombre);
+  // Redirigir a la página de registro de estudiantes
+  window.location.href = "lista.html";
+}
+</script>
+
+</body>
+</html>

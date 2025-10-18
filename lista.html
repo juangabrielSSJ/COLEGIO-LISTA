@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Faltas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      background-color: #f3f6fa;
+    }
+    .container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+    h1 { text-align: center; color: #2c3e50; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    select, textarea, input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Registro de Faltas</h1>
+  <p>Profesor: <span id="nombreProfesor"></span></p>
+
+  <form id="formFaltas" action="https://formspree.io/f/mpwybbbz" method="POST">
+    <input type="hidden" name="docente" id="docente">
+
+    <label for="fecha">Fecha:</label>
+    <input type="date" id="fecha" name="fecha" required>
+
+    <label for="curso">Curso:</label>
+    <select id="curso" name="curso" required>
+      <option value="">Seleccione un curso</option>
+      <option>1ro A</option>
+      <option>1ro B</option>
+      <option>1ro C</option>
+      <option>2do A</option>
+      <option>2do B</option>
+      <option>2do C</option>
+      <option>3ro A</option>
+      <option>3ro B</option>
+      <option>4to A</option>
+      <option>4to B</option>
+      <option>5to A</option>
+      <option>5to B</option>
+      <option>6to A</option>
+      <option>6to B</option>
+    </select>
+
+    <label for="estudiante">Estudiante:</label>
+    <select id="estudiante" name="estudiante" required>
+      <option value="">Seleccione un curso primero</option>
+    </select>
+
+    <label for="tipo">Tipo de falta:</label>
+    <select id="tipo" name="tipo" required>
+      <option value="">Seleccione tipo</option>
+      <option value="Leve">Leve</option>
+      <option value="Grave">Grave</option>
+    </select>
+
+    <label for="descripcion">Tipo de falta:</label>
+<select id="descripcion" name="descripcion" required>
+  <option value="">Seleccione la falta</option>
+  <option value="Llegó tarde">Llegó tarde</option>
+  <option value="Faltó el respeto al profesor">Faltó el respeto al profesor</option>
+  <option value="Faltó el respeto a sus compañeros">Faltó el respeto a sus compañeros</option>
+  <option value="No trajo su material de trabajo">No trajo su material de trabajo</option>
+  <option value="Se escapó de clases">Se escapó de clases</option>
+  <option value="Desobediente">Desobediente</option>
+  <option value="Interrumpió la clase">Interrumpió la clase</option>
+  <option value="Mal comportamiento físico">Mal comportamiento físico</option>
+  <option value="Uso de teléfono celular en clase">Uso de teléfono celular en clase</option>
+  <option value="No entregó tarea / actividad">No entregó tarea / actividad</option>
+</select>
+
+
+    <button type="submit">Enviar Registro</button>
+    <button type="button" onclick="finalizar()">Finalizar y Volver al Inicio</button>
+  </form>
+</div>
+
+<script>
+  // Mostrar el nombre del profesor
+  const nombreProfesor = localStorage.getItem("nombreProfesor") || "Desconocido";
+  document.getElementById("nombreProfesor").textContent = nombreProfesor;
+  document.getElementById("docente").value = nombreProfesor;
+
+  // Lista completa de estudiantes por curso
+  const estudiantesPorCurso = {
+    "1ro A": ["EYNER","VICTOR","LUIS MIGUEL","EVELIN","LEYDY","OSCAR VLADIMIR","JHAMILEY ADRIANA","SANDRA","LUIS","DIEGO","ARIEL","DALIA","DANNA CELESTE","ANTONY FABRICIO","WILBER","SELENA","EDSON DANIEL","ROMINA SCARLETH"],
+    "1ro B": ["JUANA","MARY LUCY","SILVIA","JHON BEYCA","GLADYS","JOSE","ARELIS JAZMIN","JHOEL CARLOS","YOSELIN","ALEX","JOSE SANTOS","DAMARIS EUGENIA","JHOEL SEGUNDINO","REMBERTO","JOSUE","DANIEL","ANJHELINE","THIAGO ALEXIS","ERLINDA"],
+    "1ro C": ["ROBERTO","ROSBER","JUAN PABLO","JUAN DAVID","DELIA","MAYNER","LUIS MARIO","RUBEN","SOLEDAD SOFIA","ARMANDO","ANGHELI JULIT","LUIS MARIO","MARLENY","NELSY","ERLINDA","ELIZABETH","WILLY"],
+    "2do A": ["JUAN CARLOS","ERVIN FABRICIO","DARLEN ANAHI","AYLEN ANIA","JUAN DAVID","DIEGO","ANA ROSA","MARISOL","SANDRA","JHOSELIN","DEYVID ARTURO","MATEO WALDIR","JHIMMY ORLANDO","SONIA","NOELIA","ALEJANDRO","NEYMAR","EDWARD","MILDRED","ALAN GERARD","CLIVER","WILSON NOLBERTO","JHAMIL","KAREN JHAZMIN"],
+    "2do B": ["ALCIDES","SONIA BELISA","KEVIN EDWIN","ARMANDO","LIDIA","YESSICA","HERNAN","DAIRA CELESTE","ANA","ALEJANDRO JULIAN","MARCO ANTONIO","LISBET","ANGEL DANIEL","MARIBEL","MARY LUZ","ARIEL","LUIS DAVID","ANGELES SUMAYA","HERNAN","JAEL YASMIN","MAHILY","ERIKA","VICTOR MANUEL"],
+    "2do C": ["LIZBETH","FERNANDA MAYTE","IVER ADAEL","ALEX","ELISABETH","ROLANDO","VIVIAN YESSIKA","JHON OLIVER","JUAN JOSE","NELIDA","MATEO BENJAMIN","VICTORIA","DANIEL","YHAMIL","DIEGO ARMANDO","ANA ROSA","LIZET","NILO SANTOS","PAOLA FERNANDA","YESSICA","NEYDA","ERLINDA","GUILLERMO"],
+    "3ro A": ["ANAHI","MARIA DEL CARMEN","JESICA","ROSALIA","JHONALD EDILSON","YHOEL","MARIO","LEODAN","MARIA ISABEL","ORLANDO","ELIZABETH","LISBETH","HELEN VANET","JOSE MANUEL","ARTHUR DAVID","JOSE LEANDRO","JHOSELIN","JIMENA","ZULMA","OLIVIA","MARIELA","ELMER","NELY","MARCO ANTONIO","SILVIA","MARIANA","IVER","HERNAN"],
+    "3ro B": ["ALAN RENE","SAMIRH FERNANDO","LOURDES","JOSE","JHOEL","ERLINDA","MAYBER REINALDO","ALFREDO","ANA PAOLA","DAVID","LUIS FERNANDO","ELIZABETH","MARCO ANTONIO","LUCIANA","MARIA MAGDALENA","DANIA","CHELSSY CELY","SANDRA","ZULMA","DANIELA JHOSSETH","NELIDA","JARIS TIFANY","ALEX","ELIZABETH","IVAN","LUIS GUSTAVO","ZACARIAS"],
+    "4to A": ["JOSE ALVARO","SEBERINO","ALEXANDER","NEISI","ADRIANA","DELINA","JUAN BENITO","CRISTIAN","YILIAN SARA","MAURICIO JHOEL","ANGELA BELEN","NELSON NOEL","ERLINDA","GETRUDES","HELEN ARIANA","SONIA","JHON ALEX","YOSELIN","NAYDA LISET","MARIBEL","DAYRA CAROLINA","JAIME","JOSUE ADAIR","ALVARO","JOSE MARIA","DANER","RUBEN","ANA ROSA"],
+    "4to B": ["OLGA","JOSE ARMANDO","MILTON ABDON","LEONEL","LISBETH ROCIO","EDWIN","MARIANA","JOSE LUIS","JUAN DAVID","YHOMAYRA","CAMILA BRICEL","NELLY MAITE","RUTH MARIANA","NELY","ELIZABETH","GILMER","RODRIGO","MIRTHA MAITE","NELSON GAEL","JESUS LADISLAO","ADRIEL FACUNDO","JHARITZA","DAMARIS","JHEISON DAVID","ANELY","BENITO","DELIA","ESTEFANY HELEN","JHAMIL"],
+    "5to A": ["MARIBEL","KEVIN","PEDRO","SEBASTIAN","LEONIDAS","CLAUDIO","BRISA JULIETA","LIZ ALINA","NICOL","ALEX SANDRO","YERSON","LUIS MARIO","MARITZA","GELVIN","LIZETH","JUAN CARLOS","JHOJANN ANICETO","LUIS ARMANDO","ALEX ROLY"],
+    "5to B": ["JUAN DANIEL","JHONNY","MARIO","LUCIA MARCIA","SERGIO","FABIANA","ARIEL","ROBERTO","NOELIA ELIZABETH","SANTIAGO","SAMUEL","LAURA DENISSE","JULIO CESAR","FABIANA","LEYDI","DORIS","ANJHELINA EMILY","DELIA","MARINA"],
+    "6to A": ["JHOSELIN","MATIAS ALEJANDRO","ECILDA","JUNIOR PAUL","ALBERTH ESTEBAN","GLADIS","ROSARIO GUADALUPE","ALVARO","EDWIN VELA","MAURO","JORGE","CRISTIAN","EDWIN RONZA","NELSON","SILVIA","ROXANA","IRMA","MARIA ELENA","JOSE FERNANDO","LUIS MARIO"],
+    "6to B": ["ADRIANA","LIMBER","ELVIN","JASMIN DAYANA","KAREN","LISBETH","CINTHIA","EDIBERTO","ALBARO","ALEX EYBER","EDWIN","JOSE","ZULMA","DAYNOR","ROGER","NELLY","MARIA VICTORIA","GABRIELA","EXMAINER","GROVER"]
+  };
+
+  const cursoSelect = document.getElementById("curso");
+  const estudianteSelect = document.getElementById("estudiante");
+
+  cursoSelect.addEventListener("change", function() {
+    const curso = this.value;
+    estudianteSelect.innerHTML = '<option value="">Seleccione un estudiante</option>';
+    if (curso && estudiantesPorCurso[curso]) {
+      estudiantesPorCurso[curso].forEach(nombre => {
+        const option = document.createElement("option");
+        option.value = nombre;
+        option.textContent = nombre;
+        estudianteSelect.appendChild(option);
+      });
+    }
+  });
+
+  function finalizar() {
+    localStorage.removeItem("nombreProfesor");
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>
